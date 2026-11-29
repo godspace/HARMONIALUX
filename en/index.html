@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HARMONIALUX — a free browser music game about harmony, light and 24 keys</title>
+  <meta name="description" content="HARMONIALUX is a free browser-based music game: two rings of 24 keys, chords and notes, light, harmonic phrases, capturing stars and a free-harmony flow mode. No installation or build step.">
+  <meta name="keywords" content="HARMONIALUX, music game, harmony game, 24 keys, circle of fifths, chords, notes, MIDI, browser game, meditative game, music theory, improvisation">
+  <meta name="author" content="godspace">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#070912">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://godspace.github.io/HARMONIALUX/en/">
+  <link rel="alternate" hreflang="en" href="https://godspace.github.io/HARMONIALUX/en/">
+  <link rel="alternate" hreflang="ru" href="https://godspace.github.io/HARMONIALUX/">
+  <link rel="alternate" hreflang="x-default" href="https://godspace.github.io/HARMONIALUX/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HARMONIALUX">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:title" content="HARMONIALUX — a free browser music game about harmony and light">
+  <meta property="og:description" content="Two rings of 24 keys, chords and notes, light, phrases, star capture and a free-harmony flow mode. Free, in the browser, no installation.">
+  <meta property="og:url" content="https://godspace.github.io/HARMONIALUX/en/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HARMONIALUX — a free browser music game about harmony and light">
+  <meta name="twitter:description" content="24 keys on two rings, chords, light and star capture through harmonic phrases. Free, in the browser, no installation.">
+  <link rel="stylesheet" href="../css/landing.css">
+</head>
+<body>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="./">HARMONIALUX</a>
+      <nav class="head-nav" aria-label="Site">
+        <a class="plain" href="../ru/" hreflang="ru" lang="ru">Русская версия</a>
+        <a class="plain" href="#how-to-play">How to play</a>
+        <a class="cta small" href="../index.html?lang=en">Open the game</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="hero" style="border-top: 0;">
+      <div class="hero-copy">
+        <p class="kicker">Harmonic game · 24 keys · free</p>
+        <h1><span class="accent">HARMONIALUX</span> is a game where harmony becomes light</h1>
+        <p class="lead">
+          Twenty-four keys live on two rings: twelve major keys outside and twelve
+          relative minor keys inside. Play chords and notes, gather light, return
+          to the tonic after two harmonic steps and send a swarm of particles to
+          a star. The goal is to capture all 24 stars.
+        </p>
+        <p class="cta-row">
+          <a class="cta" href="../index.html?lang=en">Open the game</a>
+          <a class="cta ghost" href="https://github.com/godspace/HARMONIALUX">Source on GitHub</a>
+        </p>
+        <p class="note">Free, no sign-up, no installation. Runs in the browser, including from a local <code>file://</code> page.</p>
+        <p class="quick-links">
+          <a href="#flow">Flow: free harmony</a>
+          <a href="#controls">Controls</a>
+          <a href="#faq">Questions</a>
+        </p>
+      </div>
+
+      <div class="orbit-art" aria-hidden="true">
+        <div class="orbit outer"></div>
+        <div class="orbit inner"></div>
+        <div class="orbit ray"></div>
+        <div class="core"></div>
+        <span class="orbit-star"></span><span class="orbit-star"></span><span class="orbit-star"></span>
+        <span class="orbit-star"></span><span class="orbit-star"></span><span class="orbit-star"></span>
+        <span class="orbit-star"></span><span class="orbit-star"></span><span class="orbit-star"></span>
+        <span class="orbit-star"></span><span class="orbit-star"></span><span class="orbit-star"></span>
+        <span class="orbit-star minor"></span><span class="orbit-star minor"></span><span class="orbit-star minor"></span>
+        <span class="orbit-star minor"></span><span class="orbit-star minor"></span><span class="orbit-star minor"></span>
+        <span class="orbit-star minor"></span><span class="orbit-star minor"></span><span class="orbit-star minor"></span>
+        <span class="orbit-star minor"></span><span class="orbit-star minor"></span><span class="orbit-star minor"></span>
+      </div>
+    </section>
+
+    <section id="what">
+      <h2>What HARMONIALUX is</h2>
+      <p>
+        HARMONIALUX is a minimalist music game about harmony, light and attention.
+        There are no enemies, timer or defeat: there is a map of keys, a sound you
+        create yourself and a calm goal — to awaken every star. It is not a
+        replacement for music theory lessons, but it lets you <b>hear</b> how chord
+        functions, cadences and the return home work.
+      </p>
+      <p>
+        Each star is not a level or a resource; it is a key. The selected star sets
+        the tonic and mode, the available chords and notes, the destination for
+        light and the colour of the phrase. Relative major and minor share one ray:
+        C major and A minor sit in the same direction, so the map connects the pair
+        visually and musically.
+      </p>
+      <p>
+        The scene is drawn with Canvas 2D and the sound is synthesised with Web
+        Audio. The project is a static site with no build step, dependencies or
+        external assets.
+      </p>
+    </section>
+
+    <section id="map">
+      <h2>Two rings and 24 keys</h2>
+      <ul>
+        <li><b>Outer ring</b> — 12 major tonics: C, G, D, A, E, B, G♭, D♭, A♭, E♭, B♭, F.</li>
+        <li><b>Inner ring</b> — 12 relative minor keys: Am, Em, Bm, F♯m, C♯m, G♯m, E♭m, B♭m, Fm, Cm, Gm, Dm.</li>
+        <li>The stars follow the circle of fifths; a relative pair shares one ray.</li>
+        <li>Changing the star changes the key of the next chords, but never resets charge or captures.</li>
+      </ul>
+      <p>
+        The keys and chords come from <code>COMBOLIST.csv</code>, the same verified
+        source used by HARMONIA. The game does not replace theory with random
+        notes: in minor the dominant takes a raised seventh, while the third degree
+        keeps the natural seventh so its triad stays pure.
+      </p>
+    </section>
+
+    <section id="how-to-play">
+      <h2>How to play: chords → light → phrase → star</h2>
+      <ol class="steps">
+        <li><b>Pick a star.</b> Click, tap or use the arrow keys to choose the key you want to capture.</li>
+        <li><b>Gather light.</b> A note gives 1 particle, a recognised chord gives 8 and a completed phrase gives another 15.</li>
+        <li><b>Build a phrase.</b> Play at least two harmonic steps <code>S</code>/<code>D</code> in any order and return to the tonic <code>T</code>. The opening tonic is optional: <code>W → E → F</code> already works. Colour chords give light but do not count as steps.</li>
+        <li><b>Send the swarm.</b> A completed phrase sends all gathered light to the selected star.</li>
+        <li><b>Capture.</b> At 100 charge the star is captured for good. Dissonance resets only the phrase and unsent light — charge and captures stay.</li>
+      </ol>
+      <div class="callout">
+        <h3>Why it is not a row of buttons</h3>
+        <p>
+          The chords are not random: they are functions of the selected key. You
+          hear the subdominant leave home, the dominant pull back and the tonic
+          resolve the tension. Light is the trace of your harmonic decision, not a
+          reward for clicking quickly.
+        </p>
+      </div>
+    </section>
+
+    <section id="flow">
+      <h2>Flow: free harmony without a score</h2>
+      <p>
+        Press <kbd>T</kbd> and the map becomes a meditative mode. Flow has no
+        dissonance, mandatory phrase, score or final screen: play any chords and
+        notes while light slowly travels to the selected star. The <code>S/D → T</code>
+        cadence remains a reward — it speeds up the gift and sends the whole buffer
+        at once.
+      </p>
+      <p>
+        Capturing a star in flow does not add points; it adds a constellation voice,
+        a short response that later joins rare events. There is no continuous
+        background drone — the atmosphere comes from long tails of your own notes,
+        a soft halo after capture and rare glints in pauses (D025). Silence is
+        musical material here too.
+      </p>
+      <p>
+        Press <kbd>T</kbd> again to return to the map. Charge and captures survive
+        the mode change; if all 24 stars are already awake, the map shows that the
+        constellation is complete.
+      </p>
+    </section>
+
+    <section id="controls">
+      <h2>Controls</h2>
+      <p>
+        Everything is available from the computer keyboard, mouse and touch. The
+        chord and note pads also work as buttons.
+      </p>
+      <div class="table-scroll">
+        <table class="keys">
+          <caption>Keyboard map. Every action is also available with the mouse.</caption>
+          <tbody>
+            <tr><th>Select a star</th><td>click / tap; <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> on the stage</td></tr>
+            <tr><th>Tonic inside the ring</th><td><kbd>←</kbd> / <kbd>→</kbd></td></tr>
+            <tr><th>Major / minor ring</th><td><kbd>↑</kbd> / <kbd>↓</kbd></td></tr>
+            <tr><th>Five chords</th><td><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>F</kbd></td></tr>
+            <tr><th>Five notes</th><td><kbd>J</kbd> <kbd>I</kbd> <kbd>O</kbd> <kbd>P</kbd> <kbd>[</kbd></td></tr>
+            <tr><th>Map / flow</th><td><kbd>T</kbd> or the mode button</td></tr>
+            <tr><th>Quiet HUD</th><td><kbd>H</kbd>; in flow the interface hides itself</td></tr>
+            <tr><th>Sound, pause, new session</th><td><kbd>M</kbd>, <kbd>Esc</kbd>, <kbd>0</kbd></td></tr>
+            <tr><th>MIDI keyboard</th><td>the <b>MIDI</b> button; the first chord sets the tonic and target</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        In a map phrase <kbd>W</kbd> is the subdominant, <kbd>E</kbd> the dominant
+        and <kbd>F</kbd> the tonic. In minor the labels become <code>iv</code>,
+        <code>V</code> and <code>i</code>; <code>III</code> and <code>VI</code>
+        remain colour.
+      </p>
+    </section>
+
+    <section id="features">
+      <h2>What is inside</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>A map, not levels</h3>
+          <p>24 keys on two rings, relative pairs on one ray and one calm goal: capture every star.</p>
+        </div>
+        <div class="card">
+          <h3>Honest harmony</h3>
+          <p>Five chords and five notes of the selected mode. In minor the dominant and third degree are built by the rules, not by ear.</p>
+        </div>
+        <div class="card">
+          <h3>Light as a trace</h3>
+          <p>Particles are born at the core, orbit, gather into a swarm and fly to a star. Light can be saved, sent by a phrase or lost to dissonance.</p>
+        </div>
+        <div class="card">
+          <h3>Two ways to listen</h3>
+          <p>Map is phrase, risk and score. Flow is free harmony, automatic light travel, a constellation of voices and a quiet HUD.</p>
+        </div>
+        <div class="card">
+          <h3>Live MIDI</h3>
+          <p>Every note keeps its pitch, octave and velocity. A held triad is recognised as a function or as colour outside the key.</p>
+        </div>
+        <div class="card">
+          <h3>No installation</h3>
+          <p>One static site: HTML, CSS and classic JavaScript. No frameworks, build step, external requests or analytics.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="midi">
+      <h2>A MIDI keyboard is the ears, not five buttons</h2>
+      <p>
+        Connect a controller with the <b>MIDI</b> button. Every key becomes a real
+        note with its own pitch and velocity, and three held notes form a triad. In
+        the map the first major or minor chord announces a new tonic and target
+        star; from there play <code>S/D → T</code>. In flow a chord may gently move
+        the centre while everything else remains colour.
+      </p>
+      <p>
+        Sustain <code>CC64</code> holds released notes, <code>CC120</code> and
+        <code>CC123</code> clear the sound, and <code>note-off</code> releases a
+        voice without cutting it. Web MIDI works in Chrome and Edge. If the browser
+        blocks access from <code>file://</code>, open the game through
+        <code>http://localhost:8080</code>.
+      </p>
+      <p class="note">
+        Without MIDI the whole game is playable on the computer keyboard: chords
+        <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>F</kbd>, notes
+        <kbd>J</kbd> <kbd>I</kbd> <kbd>O</kbd> <kbd>P</kbd> <kbd>[</kbd>.
+      </p>
+    </section>
+
+    <section id="technical">
+      <h2>How it works</h2>
+      <ul>
+        <li><b>Canvas 2D</b> draws the rings, stars, core, particles, swarm and flashes.</li>
+        <li><b>Web Audio</b> synthesises chords, notes, reverb and constellation events without samples.</li>
+        <li><b>COMBOLIST.csv</b> is the only source of keys and chords; the data is embedded in the page because <code>fetch</code> is blocked on <code>file://</code>.</li>
+        <li><b>No saving:</b> a reload starts a new session. Progress never goes to a server.</li>
+        <li><b>Accessibility:</b> the stage is keyboard reachable, the HUD updates through <code>aria-live</code>, and <code>prefers-reduced-motion</code> softens movement.</li>
+      </ul>
+      <p>
+        The English interface is built into the game: open
+        <a href="../index.html?lang=en">the game with <code>?lang=en</code></a>
+        and the labels switch to English while notation becomes C-D-E. It is not
+        machine translation but a separate dictionary. Russian remains the default
+        language, and the Russian overview lives on a
+        <a href="../ru/" hreflang="ru" lang="ru">separate page</a>.
+      </p>
+    </section>
+
+    <section id="audience">
+      <h2>Who it is for</h2>
+      <p>
+        For anyone who likes minimalist games and wants to listen rather than
+        compete. For learners who want to feel chord functions under their hands.
+        For MIDI players looking for a calm sandbox without a timer or a loss
+        condition.
+      </p>
+      <p>
+        HARMONIALUX is not a fork of HARMONIA and does not copy Auralux. It shares
+        music theory, the data format and verified notation ideas with HARMONIA;
+        the game loop, scene and sound are its own.
+      </p>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>Is HARMONIALUX free?</summary>
+        <p>Yes. It is a free browser game with no sign-up, installation or paywall. The source code is published on GitHub under the CC0 1.0 public-domain dedication.</p>
+      </details>
+      <details>
+        <summary>Do I need to install anything?</summary>
+        <p>No. The game is HTML, CSS and JavaScript with no build step or dependencies. Open <code>index.html</code> directly, or start a local server if you need Web MIDI.</p>
+      </details>
+      <details>
+        <summary>Do I need a MIDI keyboard?</summary>
+        <p>No. The computer keyboard plays everything: Q W E R F for chords, J I O P [ for notes. MIDI is optional, but with it every note keeps its pitch, octave and velocity.</p>
+      </details>
+      <details>
+        <summary>What is a phrase?</summary>
+        <p>It is at least two harmonic steps S/D in any order, followed by a return to the tonic T. The opening tonic is optional. A completed phrase adds 15 light and sends the gathered light to the selected star.</p>
+      </details>
+      <details>
+        <summary>How is flow different from the map?</summary>
+        <p>Flow has no dissonance, mandatory phrase, score or finale. Light travels to the selected star by itself, and a cadence only speeds up the gift. Capturing a star adds a constellation voice; there is no continuous background drone.</p>
+      </details>
+      <details>
+        <summary>Is progress saved?</summary>
+        <p>No. A reload starts a new session: v1 has no localStorage for progress. The language is chosen with <code>?lang=en</code> and is not saved either.</p>
+      </details>
+      <details>
+        <summary>Which browsers are supported?</summary>
+        <p>Any modern browser with Canvas 2D and Web Audio: Chrome, Edge, Firefox or Safari. Web MIDI input works in Chrome and Edge; without MIDI the computer keyboard plays the whole game.</p>
+      </details>
+      <details>
+        <summary>Can I play on a phone?</summary>
+        <p>Yes. Tap a star to select it and use the chord and note buttons on the lower panel. The stage and HUD adapt to a narrow screen; a physical keyboard is not required.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p style="margin: 0;">HARMONIALUX · a music game about harmony and light · CC0 1.0 licence</p>
+      <nav aria-label="Footer">
+        <a href="../index.html?lang=en">Open the game</a>
+        <a href="../ru/" hreflang="ru" lang="ru">Русская версия</a>
+        <a href="https://github.com/godspace/HARMONIALUX">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Search markup. FAQPage repeats the visible questions verbatim;
+       isBasedOn points to the game, not to this overview page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://godspace.github.io/HARMONIALUX/en/#app",
+        "name": "HARMONIALUX",
+        "url": "https://godspace.github.io/HARMONIALUX/en/",
+        "description": "Free browser music game: two rings of 24 keys, chords and notes, light, phrases, star capture and a free-harmony flow mode.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript, Canvas 2D and Web Audio; Web MIDI input needs Chrome or Edge",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "isBasedOn": "https://godspace.github.io/HARMONIALUX/",
+        "sameAs": "https://github.com/godspace/HARMONIALUX",
+        "featureList": [
+          "24 keys on two rings",
+          "Chords, notes and harmonic phrases",
+          "Star capture through light",
+          "Free-harmony flow mode",
+          "Web MIDI",
+          "Runs from file:// with no build step"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://godspace.github.io/HARMONIALUX/en/#faq",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is HARMONIALUX free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is a free browser game with no sign-up, installation or paywall. The source code is published on GitHub under the CC0 1.0 public-domain dedication." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The game is HTML, CSS and JavaScript with no build step or dependencies. Open index.html directly, or start a local server if you need Web MIDI." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a MIDI keyboard?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The computer keyboard plays everything: Q W E R F for chords, J I O P [ for notes. MIDI is optional, but with it every note keeps its pitch, octave and velocity." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a phrase?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It is at least two harmonic steps S/D in any order, followed by a return to the tonic T. The opening tonic is optional. A completed phrase adds 15 light and sends the gathered light to the selected star." }
+          },
+          {
+            "@type": "Question",
+            "name": "How is flow different from the map?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Flow has no dissonance, mandatory phrase, score or finale. Light travels to the selected star by itself, and a cadence only speeds up the gift. Capturing a star adds a constellation voice; there is no continuous background drone." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is progress saved?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. A reload starts a new session: v1 has no localStorage for progress. The language is chosen with ?lang=en and is not saved either." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers are supported?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Any modern browser with Canvas 2D and Web Audio: Chrome, Edge, Firefox or Safari. Web MIDI input works in Chrome and Edge; without MIDI the computer keyboard plays the whole game." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I play on a phone?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Tap a star to select it and use the chord and note buttons on the lower panel. The stage and HUD adapt to a narrow screen; a physical keyboard is not required." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</body>
+</html>

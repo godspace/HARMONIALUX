@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HARMONIALUX — гармонические частицы</title>
+  <meta name="description" content="HARMONIALUX — бесплатная браузерная музыкальная игра: два кольца из 24 тональностей, аккорды и ноты, частицы света, фразы, захват звёзд и режим свободной гармонии.">
+  <meta name="keywords" content="HARMONIALUX, музыкальная игра, гармония, 24 тональности, кварто-квинтовый круг, аккорды, MIDI, браузерная игра, медитативная игра, harmonic game">
+  <meta name="author" content="godspace">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#070912">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://godspace.github.io/HARMONIALUX/">
+  <link rel="alternate" hreflang="ru" href="https://godspace.github.io/HARMONIALUX/">
+  <link rel="alternate" hreflang="en" href="https://godspace.github.io/HARMONIALUX/en/">
+  <link rel="alternate" hreflang="x-default" href="https://godspace.github.io/HARMONIALUX/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HARMONIALUX">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="HARMONIALUX — гармонические частицы">
+  <meta property="og:description" content="Два кольца из 24 тональностей, аккорды и ноты, свет и захват звёзд музыкальными фразами. Бесплатно, в браузере, без установки.">
+  <meta property="og:url" content="https://godspace.github.io/HARMONIALUX/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HARMONIALUX — гармонические частицы">
+  <meta name="twitter:description" content="Музыкальная игра о гармонии, свете и 24 тональностях. Бесплатно, в браузере, без установки.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "HARMONIALUX",
+    "alternateName": "HARMONIALUX — гармонические частицы",
+    "url": "https://godspace.github.io/HARMONIALUX/",
+    "description": "Бесплатная браузерная музыкальная игра: два кольца из 24 тональностей, аккорды и ноты, свет, фразы, захват звёзд и режим свободной гармонии.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "JavaScript, Canvas 2D, Web Audio; Web MIDI in Chrome and Edge",
+    "inLanguage": "ru",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sameAs": "https://github.com/godspace/HARMONIALUX",
+    "featureList": [
+      "24 тональности на двух кольцах",
+      "Аккорды, ноты и гармонические фразы",
+      "Захват звёзд светом",
+      "Режим свободной гармонии",
+      "Web MIDI",
+      "Работа через file:// без сборки"
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/stage.css">
+</head>
+<body class="game">
+  <main class="app">
+    <header class="app-head">
+      <h1>HARMONIA<span>LUX</span></h1>
+      <p class="app-sub" id="app-sub">два кольца · 24 тональности · фраза <strong>2 шага → T</strong></p>
+      <nav class="app-nav" aria-label="Язык и описание">
+        <a class="app-link" id="about-link" href="ru/" hreflang="ru" lang="ru"
+          title="О проекте HARMONIALUX">о проекте</a>
+        <a class="app-link app-lang" id="lang-link" href="?lang=en" hreflang="en" lang="en"
+          title="English interface">EN</a>
+      </nav>
+    </header>
+
+    <section class="stage" aria-label="Сцена: два кольца тональностей">
+      <canvas id="scene" tabindex="0" role="application"
+        aria-label="Круг из 24 тональностей: 12 мажорных на внешнем кольце и 12 относительных минорных на внутреннем. Выбор — клик, Tab или стрелки."></canvas>
+
+      <div class="hud hud-top">
+        <div class="hud-item hud-key-item">
+          <span class="hud-label">тональность</span>
+          <span class="hud-value" id="hud-key">—</span>
+        </div>
+        <div class="hud-item hud-chord-item">
+          <span class="hud-label">последний аккорд</span>
+          <span class="hud-value" id="hud-chord">—</span>
+        </div>
+        <div class="hud-item hud-note-item">
+          <span class="hud-label">последняя нота</span>
+          <span class="hud-value" id="hud-note">—</span>
+        </div>
+      </div>
+
+      <div class="hud hud-bottom">
+        <div class="hud-item hud-function-item">
+          <span class="hud-label">фраза</span>
+          <span class="hud-value hud-mono" id="hud-function">… → T · 0 / 2</span>
+        </div>
+        <div class="hud-item hud-buffer-item">
+          <span class="hud-label">свет</span>
+          <span class="hud-value hud-mono" id="hud-buffer">0 / 120</span>
+        </div>
+        <div class="hud-item hud-charge-item">
+          <span class="hud-label" id="hud-charge-label">заряд</span>
+          <span class="hud-value hud-mono" id="hud-charge">0 / 100</span>
+        </div>
+        <div class="hud-item hud-stat-item">
+          <span class="hud-label">звёзды · очки</span>
+          <span class="hud-value hud-mono"><span id="hud-progress">0 / 24</span> · <span id="hud-score">0</span></span>
+        </div>
+      </div>
+
+      <div class="final" id="final" hidden>
+        <div class="final-card" role="dialog" aria-labelledby="final-title">
+          <p class="final-kicker">все 24 тональности</p>
+          <h2 class="final-title" id="final-title">24 / 24</h2>
+          <p class="final-line">счёт <strong id="final-score">0</strong> · время <strong id="final-time">0:00</strong></p>
+          <button class="tool final-btn" type="button" id="btn-continue">продолжить свободную игру</button>
+          <p class="final-hint"><kbd>0</kbd> — новая сессия</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Пэд аккордов и нот">
+      <div class="pad-group">
+        <p class="pad-title" id="chord-title">аккорды<span>Q W E R F</span></p>
+        <div class="pad-row" role="group" aria-labelledby="chord-title">
+          <button class="pad" type="button" data-chord="KeyQ"><span class="pad-key">Q</span><span class="pad-value">—</span></button>
+          <button class="pad" type="button" data-chord="KeyW"><span class="pad-key">W</span><span class="pad-value">—</span></button>
+          <button class="pad" type="button" data-chord="KeyE"><span class="pad-key">E</span><span class="pad-value">—</span></button>
+          <button class="pad" type="button" data-chord="KeyR"><span class="pad-key">R</span><span class="pad-value">—</span></button>
+          <button class="pad" type="button" data-chord="KeyF"><span class="pad-key">F</span><span class="pad-value">—</span></button>
+        </div>
+      </div>
+
+      <div class="pad-group">
+        <p class="pad-title" id="note-title">ноты<span>J I O P [</span></p>
+        <div class="pad-row" role="group" aria-labelledby="note-title">
+          <button class="pad pad-note" type="button" data-note="0"><span class="pad-key">J</span><span class="pad-value">—</span></button>
+          <button class="pad pad-note" type="button" data-note="1"><span class="pad-key">I</span><span class="pad-value">—</span></button>
+          <button class="pad pad-note" type="button" data-note="2"><span class="pad-key">O</span><span class="pad-value">—</span></button>
+          <button class="pad pad-note" type="button" data-note="3"><span class="pad-key">P</span><span class="pad-value">—</span></button>
+          <button class="pad pad-note" type="button" data-note="4"><span class="pad-key">[</span><span class="pad-value">—</span></button>
+        </div>
+      </div>
+
+      <div class="pad-group pad-group-tools">
+        <p class="pad-title" id="tools-title">сцена</p>
+        <div class="pad-row pad-row-tools" role="group" aria-labelledby="tools-title">
+          <button class="tool tool-mode" type="button" id="btn-mode" aria-pressed="false" title="Карта: фраза 2 шага → T · нажмите для потока"><span id="btn-mode-label">режим: карта</span></button>
+          <button class="tool" type="button" id="btn-mute" aria-pressed="false"><span id="btn-mute-label">звук вкл</span></button>
+          <button class="tool" type="button" id="btn-pause" aria-pressed="false"><span id="btn-pause-label">пауза</span></button>
+          <button class="tool tool-midi" type="button" id="btn-midi" aria-pressed="false"><span id="btn-midi-label">MIDI: выкл</span></button>
+        </div>
+      </div>
+    </section>
+
+    <p class="status" id="hud-status" role="status" aria-live="polite">клик по звезде · W/E → F — фраза · MIDI: первый аккорд — цель · T — поток · H — тихий HUD</p>
+
+    <p class="help" id="help-map">
+      два шага <kbd>W</kbd>/<kbd>E</kbd> в любом порядке, затем <kbd>F</kbd> — фраза ·
+      <kbd>←</kbd> <kbd>→</kbd> — тоника · <kbd>↑</kbd> <kbd>↓</kbd> — кольцо ·
+      <kbd>T</kbd> — поток · <kbd>H</kbd> — тихий HUD · <kbd>0</kbd> — заново ·
+      <kbd>M</kbd> — звук · <kbd>Esc</kbd> — пауза · MIDI — первый аккорд задаёт тонику и цель
+    </p>
+    <p class="help" id="help-flow">
+      поток: играй свободно, любой аккорд — цвет · свет сам течёт к звезде ·
+      <kbd>T</kbd> — карта · <kbd>H</kbd> — вернуть/скрыть HUD ·
+      <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> — выбор звезды ·
+      <kbd>Esc</kbd> — пауза · <kbd>M</kbd> — звук
+    </p>
+  </main>
+  <noscript>
+    <p class="status">Для игры нужен JavaScript: откройте index.html в браузере с включёнными скриптами.</p>
+  </noscript>
+
+  <script src="js/util.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/harmony.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/midi.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

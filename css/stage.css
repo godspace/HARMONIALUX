@@ -1,0 +1,525 @@
+/* HARMONIALUX · css/stage.css — игровая сцена Task 1.
+   Сцена (canvas) и панель — разные строки grid: canvas никогда не уходит
+   под панель. Палитра — переменные base.css и CFG.colors. */
+
+body.game {
+  overflow-x: hidden;
+}
+
+.app {
+  width: min(1180px, calc(100% - 24px));
+  height: 100vh;
+  height: 100dvh;
+  min-height: 420px;
+  margin: 0 auto;
+  padding: 10px 0 12px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  gap: 10px;
+}
+
+/* ===== Шапка ===== */
+
+.app-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.app-head h1 {
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.app-head h1 span {
+  color: var(--gold);
+}
+
+.app-sub {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.app-sub strong {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+}
+
+.app-link,
+.app-lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 1px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.app-link:hover,
+.app-link:focus-visible {
+  border-color: rgba(107, 223, 255, 0.55);
+  color: var(--cyan);
+}
+
+.app-lang {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* ===== Сцена ===== */
+
+.stage {
+  position: relative;
+  min-height: 180px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  outline: 0;
+  touch-action: none;
+}
+
+/* Видимый фокус обязателен: Tab по звёздам работает только с фокусом. */
+#scene:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(107, 223, 255, 0.75);
+}
+
+.hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 8px 12px;
+  pointer-events: none;
+}
+
+.hud-top {
+  top: 0;
+}
+
+.hud-bottom {
+  bottom: 0;
+  justify-content: space-between;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.hud-label {
+  color: rgba(142, 150, 184, 0.85);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hud-value {
+  max-width: 46vw;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.86rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hud-mono {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+
+/* D023: в потоке нет счёта и подсказки фразы — остаются свет и резонанс. */
+body.flow-mode .hud-function-item,
+body.flow-mode .hud-stat-item {
+  display: none;
+}
+
+/* Вторая подсказка существует в DOM, но показывается только в своём режиме. */
+#help-flow {
+  display: none;
+}
+
+body.flow-mode #help-map {
+  display: none;
+}
+
+body.flow-mode #help-flow {
+  display: block;
+}
+
+/* Тихий HUD: сцена остаётся, текст уходит. Появление — по движению/клавише. */
+.app-head,
+.hud,
+.panel,
+.status,
+.help {
+  transition: opacity 0.7s ease;
+}
+
+body.quiet .app-head,
+body.quiet .hud,
+body.quiet .panel,
+body.quiet .status,
+body.quiet .help {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.quiet .stage {
+  border-color: transparent;
+}
+
+/* ===== Панель ===== */
+
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+}
+
+.pad-group {
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pad-group-tools {
+  flex: 0 0 auto;
+}
+
+.pad-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pad-title span {
+  color: rgba(107, 223, 255, 0.7);
+  letter-spacing: 0.2em;
+}
+
+.pad-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 52px;
+  padding: 6px 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.pad:hover {
+  border-color: rgba(245, 200, 107, 0.45);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.pad:active {
+  transform: translateY(1px);
+}
+
+.pad:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.pad-key {
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
+.pad-value {
+  font-size: 0.95rem;
+  line-height: 1.1;
+}
+
+.pad-note {
+  min-height: 46px;
+}
+
+.pad-note .pad-value {
+  color: var(--violet);
+}
+
+.pad-row-tools {
+  display: flex;
+  gap: 8px;
+}
+
+.tool {
+  min-width: 96px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.tool:hover {
+  border-color: rgba(107, 223, 255, 0.45);
+}
+
+.tool:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.tool[aria-pressed="true"] {
+  border-color: rgba(245, 200, 107, 0.55);
+  background: rgba(245, 200, 107, 0.12);
+  color: var(--gold);
+}
+
+.tool-midi {
+  max-width: 15rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tool-mode {
+  border-color: rgba(167, 139, 250, 0.32);
+}
+
+body.flow-mode .tool-mode {
+  border-color: rgba(107, 223, 255, 0.5);
+  background: rgba(107, 223, 255, 0.1);
+}
+
+.tool[disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* ===== Финальный экран ===== */
+
+.final {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(7, 9, 18, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.final[hidden] {
+  display: none;
+}
+
+.final-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 22rem);
+  padding: 22px 24px;
+  border: 1px solid rgba(245, 200, 107, 0.3);
+  border-radius: var(--radius);
+  background: rgba(13, 17, 32, 0.92);
+  text-align: center;
+}
+
+.final-kicker {
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.final-title {
+  color: var(--gold);
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+.final-line {
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.final-line strong {
+  color: var(--gold);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.final-btn {
+  margin-top: 6px;
+  border-color: rgba(107, 223, 255, 0.4);
+}
+
+.final-hint {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+/* ===== Статус и подсказки ===== */
+
+.status {
+  min-height: 1.35em;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.help {
+  color: #6f789a;
+  font-size: 0.74rem;
+}
+
+kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.72rem;
+}
+
+/* ===== Адаптив ===== */
+
+/* Сцена сама выключает пульсации при reduced motion; здесь гасим переходы. */
+@media (prefers-reduced-motion: reduce) {
+  .pad,
+  .tool {
+    transition: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .app {
+    width: calc(100% - 16px);
+    padding-top: 6px;
+    gap: 8px;
+  }
+
+  .app-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .app-nav {
+    margin-left: 0;
+  }
+
+  .app-sub {
+    font-size: 0.72rem;
+  }
+
+  .hud {
+    padding: 6px 8px;
+    gap: 4px 12px;
+  }
+
+  .hud-bottom {
+    gap: 2px 10px;
+  }
+
+  .hud-label {
+    font-size: 0.56rem;
+  }
+
+  .hud-value {
+    max-width: 42vw;
+    font-size: 0.78rem;
+  }
+
+  .panel {
+    padding: 8px;
+  }
+
+  .pad-group,
+  .pad-group-tools {
+    flex: 1 1 100%;
+  }
+
+  .pad-row-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tool {
+    min-width: 0;
+  }
+
+  .help {
+    display: none;
+  }
+}
+
+@media (max-height: 560px) {
+  .app {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .stage {
+    min-height: 240px;
+  }
+}

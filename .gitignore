@@ -1,0 +1,15 @@
+# HARMONIALUX — generated and local files
+__pycache__/
+*.pyc
+smoke.html
+smoke-*.txt
+_*.txt
+_*.py
+_*.html
+_*.png
+_edge_*/
+_dom*
+_shot*
+*.log
+.DS_Store
+Thumbs.db

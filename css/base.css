@@ -1,0 +1,177 @@
+/* HARMONIALUX · css/base.css — сброс, тёмная сцена, типографика каркаса.
+   Игровая сцена получит отдельный stage.css в Task 1. */
+
+:root {
+  --bg: #070912;
+  --bg-soft: #0d1120;
+  --ink: #e9edff;
+  --muted: #8e96b8;
+  --gold: #f5c86b;
+  --cyan: #6bdfff;
+  --violet: #a78bfa;
+  --line: rgba(160, 180, 255, 0.14);
+  --radius: 18px;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(90, 70, 180, 0.20), transparent 32rem),
+    radial-gradient(circle at 15% 85%, rgba(30, 140, 170, 0.10), transparent 28rem),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--gold);
+}
+
+code {
+  color: var(--gold);
+  font-size: 0.92em;
+}
+
+.foundation {
+  width: min(1040px, calc(100% - 40px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(40px, 9vh, 110px) 0 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.foundation-kicker {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.foundation h1 {
+  font-size: clamp(2.8rem, 10vw, 7rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  text-shadow: 0 0 40px rgba(107, 223, 255, 0.20);
+}
+
+.foundation h1 span {
+  color: var(--gold);
+}
+
+.foundation-lead {
+  max-width: 38rem;
+  margin: 28px auto 0;
+  color: #c8cfea;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+}
+
+.foundation-lead strong {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.foundation-grid {
+  width: 100%;
+  margin-top: clamp(36px, 7vh, 70px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.foundation-grid article {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+  text-align: left;
+}
+
+.foundation-grid h2 {
+  margin-bottom: 8px;
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.foundation-grid p {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.foundation-links {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+  font-size: 0.92rem;
+}
+
+.foundation-note {
+  margin-top: 40px;
+  color: #6f789a;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 720px) {
+  .foundation {
+    width: min(100% - 28px, 560px);
+    padding-top: 56px;
+    justify-content: flex-start;
+  }
+
+  .foundation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .foundation-grid article {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
